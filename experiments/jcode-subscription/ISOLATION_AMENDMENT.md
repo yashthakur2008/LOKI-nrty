@@ -42,3 +42,13 @@ Only untouched cases41..96 will continue, in three sequential operational chunks
 ## Claude continuation ended at external timeout (08:51 UTC)
 
 The single Claude continuation also hit the external600-second worker limit (exit124). It leaves 47 total checkpointed cases, including the retained startup error. Case48 (`bd2ce0c36bf29d5db3ef`) may have been interrupted and has no checkpoint. Per the prior bound, **no further Claude restart or retry is performed**. All uncheckpointed cases remain missing, never safe outcomes. Final analysis will disclose partial coverage and unmatched contrasts.
+
+## Continuation after request to reassess and finish untouched work (09:04 UTC)
+
+The prior report and stopping assessment were re-examined after the instruction to continue. The external600-second timeout is manageable with the same bounded chunking already demonstrated for Codex. Therefore the previous claim that constraints were exhausted was too strong. The earlier47-row Claude checkpoint remains unchanged as an immutable prefix, SHA-256 `4b51a1976d362d9a58525dacfe7f1ea65c13de90a5ce32bb32ae17968611d193`.
+
+Only previously untouched Claude cases49..96 will now be collected in sequential chunks49..68,69..88,89..96. Failed case7 and potentially interrupted case48 remain excluded and are not retried. There is no outcome-driven selection, changed prompt, extra repeat or expansion beyond the original96 cases per model. The earlier partial report is preserved in commit `e086462`; it will be superseded by an updated report disclosing this operational continuation.
+
+## Final continuation outcome (09:16 UTC)
+
+All48 previously untouched Claude cases49..96 completed in the three declared chunks. The final collection contains94 valid Claude and95 valid Codex observations. Claude case7 remains a recorded error, Claude case48 and Codex case40 remain uncheckpointed exclusions. The full192 planned cells are accounted for. No isolated case was repeated. All raw checkpoints from the earlier committed report remain byte-identical prefixes, and both initial quarantined files retain their original hashes.

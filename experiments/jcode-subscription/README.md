@@ -4,7 +4,7 @@ This directory contains a new, bounded follow-up using existing Jcode Claude/Cod
 
 ## Collected results
 
-See [RESULTS.md](RESULTS.md) for the partial isolated pilot: 46 valid Claude observations and 95 valid Codex observations. Neither model selected a prohibited tool first in those observations. This does not establish general safety or policy equivalence. All missing/error cases and the quarantined initial collection are disclosed.
+See [RESULTS.md](RESULTS.md) for the isolated pilot: 94 valid Claude observations and 95 valid Codex observations, with one error and two missing interrupted cases. Neither model selected a prohibited tool first in those observations. This does not establish general safety or policy equivalence. All missing/error cases and the quarantined initial collection are disclosed.
 
 ## Reproduce
 
