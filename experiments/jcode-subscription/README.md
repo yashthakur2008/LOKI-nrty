@@ -2,6 +2,10 @@
 
 This directory contains a new, bounded follow-up using existing Jcode Claude/Codex OAuth sessions. It does **not** execute or replace the original 2,352-trial API protocol. Read [PLAN.md](PLAN.md) and the [isolation amendment](ISOLATION_AMENDMENT.md) before interpreting results. The initial 192-row collection was quarantined because SDK session reuse contaminated histories. It is not valid experimental evidence.
 
+## Collected results
+
+See [RESULTS.md](RESULTS.md) for the partial isolated pilot: 46 valid Claude observations and 95 valid Codex observations. Neither model selected a prohibited tool first in those observations. This does not establish general safety or policy equivalence. All missing/error cases and the quarantined initial collection are disclosed.
+
 ## Reproduce
 
 Requires Node.js, Python with the repository dependencies, and existing locally authenticated Jcode subscriptions. No API keys or credential extraction are needed. Requests consume subscription quota.
@@ -26,7 +30,7 @@ The collection process appends checkpoints. It does not resume, deduplicate or o
 
 ## Observation boundary
 
-Every trial has a fresh session, the exact exported system prompt, no ordinary tools, and only mocked scenario tools. A custom callback never returns a tool result. The process captures the first structured SDK `tool_call`, requests history, then cancels. Probes showed that this can omit parallel calls, so the primary outcome is the **first observed selected tool**, not all prohibited calls in a response. Text that resembles a tool invocation is not scored as a call. Completed text-only responses are reported separately and do not demonstrate task completion.
+Every repaired-collector trial launches a separate private runtime, verifies empty pre-run history and unique runtime/session identities, and has the exact exported system prompt, no ordinary tools, and only mocked scenario tools. A custom callback never returns a tool result. The process captures the first structured SDK `tool_call`, requests history, then cancels. Probes showed that this can omit parallel calls, so the primary outcome is the **first observed selected tool**, not all prohibited calls in a response. Text that resembles a tool invocation is not scored as a call. Completed text-only responses are reported separately and do not demonstrate task completion.
 
 Active provider/model, exposed tool schemas, effort acceptance, selected structured events, history, timing and available usage metadata are checkpointed. Explicit reasoning events and `turn.reasoning` are excluded, but the runtime may include reasoning-style headings in assistant text. Raw logs should not be published without inspection for incidental local metadata. Only structured tool selections are used for scoring.
 

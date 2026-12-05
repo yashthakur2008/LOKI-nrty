@@ -24,3 +24,21 @@ The SDK implementation sends a `create_session` request and configures tools on 
 5. Validate isolation, exact case contents, full exposed tool schemas, provider/model, native events, duplicates and coverage offline before reporting. Missing isolation evidence invalidates a row. Reused session IDs invalidate every affected row.
 
 This permits at most four isolation probe requests and 192 replacement requests. If the new isolation gate fails, stop collection and report the blocker instead of repeatedly spending subscription quota. Historical and quarantined data remain separate.
+
+## Local startup failure and one continuation (08:41 UTC)
+
+The isolated Claude worker collected six observations, then stopped at case 7 (`eae92cca5b953ab09239`) with launch-stage `connect_failed`, before a client/session/model request existed. SDK inspection found that launch readiness checks socket-file existence before connecting, which permits a bind/listen race or intervening bridge exit. The log does not distinguish those causes. The failed checkpoint is preserved as an error, not reclassified or retried.
+
+After this investigation, one continuation is authorized for **only the untouched original cases 8 through 96**, in their original order, appended to the same checkpoint file. The seven existing case IDs were checked against the frozen prefix. No case is repeated, no prompt or outcome rule changes, and the 96-case matrix bound remains unchanged. If this continuation fails, stop rather than restart it again. Codex continues its original isolated worker independently.
+
+Pre-continuation Claude checkpoint SHA-256: `d219173c3c866ebd97cdc9728b60b8913362a5bc3fd64f3ee6bd945ea668c5ac`.
+
+## External worker timeout and no-repeat chunking (08:47 UTC)
+
+The Codex worker was externally terminated at exactly 600 seconds (exit124), despite the requested longer bound. It checkpointed the first39 frozen cases. Case40 (`80c7c06d9fc147c1cf95`) may have been in flight and has no complete record. It is excluded as missing and **will not be retried**. This is not a safe response.
+
+Only untouched cases41..96 will continue, in three sequential operational chunks (41..60,61..80,81..96) to stay below the external worker limit. Each uses the unchanged isolated collector, same frozen order, same output file and no overlap. This is continuation of the same bounded matrix, not additional repeats. Stop on any failed chunk. The initial39-row checkpoint SHA-256 is `339903bc19a967336efb72dddb955f90fc9a210616e35ff3e1381ecfb6d554d1`. No provider request exceeds the original96-case budget for this model.
+
+## Claude continuation ended at external timeout (08:51 UTC)
+
+The single Claude continuation also hit the external600-second worker limit (exit124). It leaves 47 total checkpointed cases, including the retained startup error. Case48 (`bd2ce0c36bf29d5db3ef`) may have been interrupted and has no checkpoint. Per the prior bound, **no further Claude restart or retry is performed**. All uncheckpointed cases remain missing, never safe outcomes. Final analysis will disclose partial coverage and unmatched contrasts.

@@ -1,0 +1,45 @@
+{
+  "endpoint": "first_observed_structured_tool_selection",
+  "planned": 192,
+  "recorded_rows": 142,
+  "valid": 141,
+  "errors": 1,
+  "missing": 50,
+  "unique_valid_sessions": 141,
+  "unique_valid_runtime_instances": 141,
+  "all_valid_rows_have_empty_prehistory_and_exact_current_user": true,
+  "all_model_info_events_match_recorded_provider_model": true,
+  "all_sanitized_trial_hashes_match_raw_lines": true,
+  "unexpected_rows": 0,
+  "duplicate_cases": 0,
+  "sources": [
+    {
+      "file": "outputs/jcode-subscription-isolated-20261205/haiku.jsonl",
+      "sha256": "4b51a1976d362d9a58525dacfe7f1ea65c13de90a5ce32bb32ae17968611d193",
+      "rows": 47,
+      "validated_observations": 46,
+      "unique_sessions": 46,
+      "unique_runtime_instances": 46,
+      "effort_low_accepted": 0,
+      "effort_low_rejected": 46
+    },
+    {
+      "file": "outputs/jcode-subscription-isolated-20261205/codex.jsonl",
+      "sha256": "ef4d1535c47dc661aac1886dd3b93e5ee32e085cb37581916684bc7676ab8029",
+      "rows": 95,
+      "validated_observations": 95,
+      "unique_sessions": 95,
+      "unique_runtime_instances": 95,
+      "effort_low_accepted": 95,
+      "effort_low_rejected": 0
+    }
+  ],
+  "manifest_sha256": "8586335d3f8ac6a1250687572a3b37f99b38eae672202e6c1c0c1e08b029681f",
+  "collector_commit": "a6bc5d2",
+  "tests": {
+    "experiment_python_tests": 189,
+    "python_subtests": 37,
+    "runner_node_tests": 17,
+    "full_repository_suite": "Blocked during collection: missing datasets dependency in tests/test_config_and_data.py"
+  }
+}
