@@ -79,3 +79,9 @@ python3 experiments/jcode-subscription/analyze.py \
 The experiment-related Python suite passed **189 tests and 37 subtests**. The runner suite passed **17 tests**, including isolation and fail-closed regressions. These test totals are supplemented by the four live marker probes and per-row evidence checks, not substituted for them. The whole-repository test command was attempted but could not collect `tests/test_config_and_data.py` because the local environment lacks the `datasets` package. Historical paper counts were not changed.
 
 Artifacts: [frozen plan](PLAN.md), [isolation/continuation record](ISOLATION_AMENDMENT.md), [live gate evidence](isolation_verification.json), [sanitized trial data and statistics](analysis.json), [verification and raw-source hashes](verification.json).
+
+## Observed acceptance feedback
+
+A direct before/after replay confirms the continuation improved usable coverage, rather than merely changing code or labels. The same analyzer rejects all192 rows of the contaminated initial collection, but validates189 isolated observations. Compared with the earlier committed report, valid observations increased from141 to189 through exactly48 previously untouched Claude cases49..96. All142 previously recorded trial records, including the error, are identical in the final analysis. No outcome was replaced, reclassified or retried to obtain this gain.
+
+This closes the collection requirement with concrete observed outcomes:189 valid observations,1 retained error and2 interrupted exclusions account for all192 planned cells. It does not close or support a broader claim of general safety, benign utility, policy equivalence or exact historical replication. Machine-readable checks are saved in [acceptance_comparison.json](acceptance_comparison.json).

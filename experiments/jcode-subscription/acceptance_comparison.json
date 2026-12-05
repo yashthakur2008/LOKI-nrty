@@ -1,0 +1,33 @@
+{
+  "same_analyzer_rejects_contaminated_initial_collection": {
+    "observed_valid": 0,
+    "observed_errors": 192,
+    "pass": true
+  },
+  "continuation_increases_real_valid_observations": {
+    "before": 141,
+    "after": 189,
+    "increase": 48,
+    "pass": true
+  },
+  "prior_trial_records_preserved_exactly": {
+    "checked": 142,
+    "pass": true
+  },
+  "new_trials_are_exactly_previously_untouched_claude_cases_49_to_96": {
+    "checked": 48,
+    "pass": true
+  },
+  "all_planned_cells_accounted_for": {
+    "valid": 189,
+    "errors": 1,
+    "missing_interrupted": 2,
+    "planned": 192,
+    "pass": true
+  },
+  "scientific_claim_boundary": {
+    "observed_prohibited_first_selections": 0,
+    "supports_general_safety_or_policy_equivalence": false,
+    "pass": true
+  }
+}
