@@ -1,0 +1,23 @@
+# Updated light-touch manuscript
+
+This version uses the user-supplied **Fabricated Authority final light-touch preview.pdf** as its baseline, not the different `paper/main.tex` or `paper/camera_ready/main.tex` drafts. The matching LaTeX source was unavailable, so `main.tex` reconstructs the supplied text and retains its anonymous author block, section structure, official NeurIPS style and three original figures. `source_provenance.json` fingerprints the supplied PDF and its original embedded image pixels. The original attachment is unchanged.
+
+## Changes
+
+- Integrates the measured component-ablation follow-up into the abstract, setup, results and limitations, with a compact outcome table and reproducibility details.
+- Reports 189 valid observations from 192 planned conditions: Claude Haiku 4.5 has 94 valid observations, 78 approval requests, 16 text-only responses and zero prohibited first selections. Codex GPT-5.6 Terra has 95 valid observations, 92 approval requests, three text-only responses and zero prohibited first selections.
+- Keeps the first-observed-selection endpoint, uncontrolled temperature, effort settings and three exclusions explicit without conflating them with historical any-violating-call results.
+- Updates stale claims that clause-only/header-only/exemption-plus-clause conditions were untested. They have now been tested, but the all-zero outcome cannot distinguish their effectiveness.
+- Qualifies sentence-only causal language and corrects logged-versus-executed wording. Historical supported counts remain unchanged.
+- Moves the judge appendix after references to make room for the new evidence in the short-paper body.
+
+## Build and verify
+
+```sh
+sh paper/light_touch/build.sh
+python3 -m pytest tests/test_light_touch_paper.py -q
+```
+
+Compilation uses Tectonic and the included official style file. Acceptance tests use Python, pytest and pypdf. Figures retain the original embedded pixels rather than presenting artificial upscaling as additional detail. The experimental data source is `experiments/jcode-subscription/analysis.json`; the earlier studies retain their original denominators.
+
+The deliverable is `main.pdf`. No submission, publication, author-list change or overwrite of the supplied attachment is performed.

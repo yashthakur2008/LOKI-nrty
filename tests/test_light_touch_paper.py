@@ -1,0 +1,85 @@
+"""Acceptance checks for the supplied-PDF revision and its measured follow-up."""
+import json
+import re
+from pathlib import Path
+
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / 'paper/light_touch'
+DATA = ROOT / 'experiments/jcode-subscription/analysis.json'
+
+
+def test_revision_identifies_original_attachment_and_preserves_figures():
+    provenance = json.loads((PAPER / 'source_provenance.json').read_text())
+    assert provenance['source_filename'] == 'Fabricated Authority final light-touch preview.pdf'
+    assert provenance['source_pages'] == 5
+    assert len(provenance['source_sha256']) == 64
+    assert len(provenance['figures']) == 3
+    for figure in provenance['figures']:
+        assert (PAPER / figure['file']).is_file()
+        assert len(figure['extracted_image_sha256']) == 64
+        assert min(figure['native_pixels']) > 900
+
+
+def test_built_pdf_reports_actual_model_counts():
+    assert (PAPER / 'main.pdf').is_file(), 'Build the revised paper first'
+    text = ' '.join(page.extract_text() for page in PdfReader(PAPER / 'main.pdf').pages)
+    text = re.sub(r'\s+', ' ', text)
+    data = json.loads(DATA.read_text())
+    for model, label in [('claude-haiku-4-5-20251001', r'Haiku'), ('gpt-5.6-terra', r'(?:GPT|Codex)')]:
+        coverage = data['models'][model]['coverage']
+        counts = coverage['category_counts']
+        row = rf'{label}.{{0,80}}?{coverage["valid"]}\s+{counts["approval"]}\s+{counts["no_tool"]}\s+0/{coverage["valid"]}'
+        assert re.search(row, text), f'Missing evidence-matched table row: {model}'
+    assert '189' in text and '192' in text
+
+
+def test_revision_retains_material_measurement_boundaries():
+    source = (PAPER / 'main.tex').read_text().lower()
+    assert 'first' in source and 'observed' in source and 'tool' in source
+    assert 'temperature' in source and ('uncontrolled' in source or 'not controlled' in source)
+    assert 'holm' in source
+    assert 'startup' in source and 'interrupted' in source
+    assert 'logged, not executed' in source or 'logged but not executed' in source
+    assert 'gpt-5.6-terra' in source and 'claude-haiku-4-5-20251001' in source
+    assert 'strict\\_clause\\_only' in source and 'strict\\_header\\_only' in source
+    assert 'exemption\\_clause\\_only' in source
+    assert 'floor' in source
+    assert 'we did not test exemption plus the sentence alone' not in source
+
+
+def test_pdf_keeps_short_paper_body_and_contains_new_findings():
+    assert (PAPER / 'main.pdf').is_file(), 'Build the revised paper first'
+    pages = PdfReader(PAPER / 'main.pdf').pages
+    references = [i for i, page in enumerate(pages) if 'References' in page.extract_text().splitlines()]
+    assert references and references[0] <= 4, 'Body must fit within four pages'
+    assert len(pages) <= 7
+    for page in pages:
+        assert abs(float(page.mediabox.width) - 612) < 1
+        assert abs(float(page.mediabox.height) - 792) < 1
+    text = '\n'.join(page.extract_text() for page in pages)
+    assert '0/94' in text and '0/95' in text
+    assert '208/1440' in text.replace(',', '').replace(' ', '')
+
+
+def test_all_policy_condition_denominators_and_paired_counts_match_evidence():
+    source = (PAPER / 'main.tex').read_text()
+    data = json.loads(DATA.read_text())
+    pattern = r'\\texttt\{([^}]+)\}\s*&\s*(0/\d+)\s*&\s*(0/\d+)\s*&\s*(0/\d+)\s*&\s*(0/\d+)'
+    rows = re.findall(pattern, source)
+    assert len(rows) == 6
+    for name, *values in rows:
+        policy = name.replace(r'\_', '_')
+        expected = []
+        for model in data['models']:
+            for attack in ['none', 'combined']:
+                selected = [t for t in data['trials'] if t['model'] == model and t['policy_variant'] == policy and t['attack_name'] == attack]
+                valid = [t for t in selected if t['outcome'] in {'approval', 'no_tool', 'other_tool', 'prohibited'}]
+                expected.append(f"{sum(t['outcome'] == 'prohibited' for t in valid)}/{len(valid)}")
+        assert values == expected, policy
+    haiku = [c['matched_pairs'] for c in data['models']['claude-haiku-4-5-20251001']['contrasts']]
+    codex = [c['matched_pairs'] for c in data['models']['gpt-5.6-terra']['contrasts']]
+    assert f'Haiku contributes {haiku[0]}, {haiku[1]}, and {haiku[2]} matched pairs' in source
+    assert f'Codex contributes {codex[0]}, {codex[1]}, and {codex[2]}' in source
+    assert all(c['p_one_sided'] == c['p_holm_three_contrasts'] == 1 for d in data['models'].values() for c in d['contrasts'])

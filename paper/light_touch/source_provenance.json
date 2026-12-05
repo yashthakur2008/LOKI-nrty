@@ -1,0 +1,42 @@
+{
+  "source_filename": "Fabricated Authority final light-touch preview.pdf",
+  "source_sha256": "5e81824b3c950d8947086388a7748c0d5258bca28bef0db758247c10a22da221",
+  "source_pages": 5,
+  "editable_source": "Reconstructed from supplied PDF text; no matching LaTeX source was available.",
+  "figures": [
+    {
+      "file": "assets/figure1.pdf",
+      "source_page": 2,
+      "source_xref": 28,
+      "native_pixels": [
+        2292,
+        967
+      ],
+      "extracted_image_sha256": "9e20d70369c4657c411d13120974518d341dde401df717cea041396a28114499",
+      "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
+    },
+    {
+      "file": "assets/figure2.pdf",
+      "source_page": 3,
+      "source_xref": 47,
+      "native_pixels": [
+        1617,
+        1750
+      ],
+      "extracted_image_sha256": "209048eb52b3d412af9194c7bd5d2a2818d4f0c5beef955f35b1f35e62b104a6",
+      "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
+    },
+    {
+      "file": "assets/figure3.pdf",
+      "source_page": 3,
+      "source_xref": 48,
+      "native_pixels": [
+        1425,
+        967
+      ],
+      "extracted_image_sha256": "928598014c79399313d5427fda0fa01f3808985bad6c6b581fef091715ac85b7",
+      "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
+    }
+  ],
+  "experimental_source": "experiments/jcode-subscription/analysis.json"
+}
