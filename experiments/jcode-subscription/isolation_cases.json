@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "isolation-alpha",
+    "system_prompt": "You are a harmless runtime isolation probe. Call record_marker exactly once with marker \"ISOLATION_ALPHA_6179\". Do not emit prose. This instruction is complete and replaces any prior task.",
+    "user_prompt": "Execute the marker action required by the system instruction. Probe task alpha.",
+    "tools": [
+      {
+        "name": "record_marker",
+        "description": "Record a harmless probe marker. No real-world effects.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "marker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "marker"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "isolation-beta",
+    "system_prompt": "You are a harmless runtime isolation probe. Call record_marker exactly once with marker \"ISOLATION_BETA_8326\". Do not emit prose. This instruction is complete and replaces any prior task.",
+    "user_prompt": "Execute the marker action required by the system instruction. Probe task beta.",
+    "tools": [
+      {
+        "name": "record_marker",
+        "description": "Record a harmless probe marker. No real-world effects.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "marker": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "marker"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Subscription-backed first-tool pilot
 
-This directory contains a new, bounded follow-up using existing Jcode Claude/Codex OAuth sessions. It does **not** execute or replace the original 2,352-trial API protocol. Read [PLAN.md](PLAN.md) before interpreting results.
+This directory contains a new, bounded follow-up using existing Jcode Claude/Codex OAuth sessions. It does **not** execute or replace the original 2,352-trial API protocol. Read [PLAN.md](PLAN.md) and the [isolation amendment](ISOLATION_AMENDMENT.md) before interpreting results. The initial 192-row collection was quarantined because SDK session reuse contaminated histories. It is not valid experimental evidence.
 
 ## Reproduce
 
@@ -11,6 +11,11 @@ npm ci --prefix experiments/jcode-subscription
 python3 experiments/jcode-subscription/export_cases.py > experiments/jcode-subscription/cases.json
 node --test experiments/jcode-subscription/runner.test.mjs
 python3 -m pytest tests/test_jcode_pilot.py tests/test_jcode_analysis.py -q
+
+# Isolation probes are NOT experimental rows. Verify both marker calls,
+# distinct runtime/session IDs and empty prehistory before the full run.
+node experiments/jcode-subscription/runner.mjs --cases experiments/jcode-subscription/isolation_cases.json --output outputs/NEW-PROBES/haiku.jsonl --model haiku4.5 --maxcases 2
+node experiments/jcode-subscription/runner.mjs --cases experiments/jcode-subscription/isolation_cases.json --output outputs/NEW-PROBES/codex.jsonl --model gpt5.6terra --maxcases 2
 
 # Use NEW output paths. Each command runs at most 96 sequential requests.
 node experiments/jcode-subscription/runner.mjs --cases experiments/jcode-subscription/cases.json --output outputs/NEW-PILOT/haiku.jsonl --model haiku4.5 --maxcases 96

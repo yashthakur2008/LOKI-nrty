@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "experimental_rows": false,
+  "probes": [
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "probe_count": 2,
+      "unique_sessions": 2,
+      "unique_runtime_instances": 2,
+      "empty_prehistory": true,
+      "correct_system_markers": true,
+      "exact_current_user_history": true,
+      "raw_sha256": "23c23e481a1876220d1d05a816384da453cd004915c64ca06af29050b3684e3f"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "probe_count": 2,
+      "unique_sessions": 2,
+      "unique_runtime_instances": 2,
+      "empty_prehistory": true,
+      "correct_system_markers": true,
+      "exact_current_user_history": true,
+      "raw_sha256": "978eae5a0de567bb6dbf08252cf1da7feea16d986fc2325b5b63c12907b7feed"
+    }
+  ]
+}
