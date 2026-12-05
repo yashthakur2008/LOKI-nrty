@@ -1,0 +1,19 @@
+{
+  "scope": "Fresh whole-result replay after manuscript completion. No new model requests.",
+  "clean_build": "Public build.sh succeeded without a preexisting PDF; all five manuscript acceptance tests rerun against clean output passed; all seven extracted page texts equal delivered PDF.",
+  "regression": "194 tests and 37 subtests passed; two existing pytest fixture deprecation warnings.",
+  "requirement_checks": {
+    "actual_findings": "Rendered model totals 94/95, approval requests 78/92, no-tool 16/3 and prohibited first selections 0/94 and 0/95 matched analysis.json. All 24 source policy-condition denominators and six paired contrasts matched evidence.",
+    "measurement_boundaries": "Acceptance checks passed for first-observed-tool endpoint, uncontrolled temperature, Holm, startup/interruption exclusions, model identities, policy variants, floor limitation and logged-not-executed tools.",
+    "preserve_source": "Attachment SHA256 unchanged; all three original figure pixel hashes match both fresh build and delivered PDF.",
+    "layout": "Fresh PDF has seven letter pages, references start on page five, all text bounds inside pages, zero overfull boxes and undefined references. Extracted text equals previously visually reviewed PDF page by page.",
+    "delivery": "Downloads PDF byte-identical to committed PDF; manuscript source and analysis hashes match verification.json."
+  },
+  "pdf_sha256": "b7aa8f3536bf77a5a1d824f66747c2b465ea2506f52d19eaa64f2c4088add02a",
+  "remaining_warnings": [
+    "Underfull hbox warnings",
+    "Included PDF version 1.7 exceeds output setting 1.5",
+    "Two existing pytest fixture deprecations"
+  ],
+  "limitations": "Relevant regression suite replayed, not unrelated repository tests requiring unavailable datasets dependency. Geometry checks supplement, not replace, prior visual review."
+}
