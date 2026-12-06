@@ -165,3 +165,13 @@ def test_confirmed_author_order_matches_pdf_and_submission_metadata():
     assert metadata['authors'] == names
     assert metadata['lead_author'] == names[0]
     assert all(n in reader.metadata.get('/Author','') for n in names)
+
+
+def test_lead_author_double_dagger_is_explicitly_defined():
+    text = PdfReader(PAPER/'main.pdf').pages[0].extract_text()
+    assert re.search(r'Yash Thakur\s*‡', text)
+    assert re.search(r'‡\s*Lead author\.', text)
+    assert not re.search(r'(?:Aayushya Patel|Tanish Savla)\s*‡', text)
+    metadata = json.loads((ROOT/'submission_bundle/light_touch/metadata.json').read_text())
+    assert metadata['lead_author_marker'] == '‡'
+    assert metadata['lead_author_definition'] == 'Lead author'

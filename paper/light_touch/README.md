@@ -31,3 +31,5 @@ The submission candidate and matching plain-text metadata are prepared separatel
 ## Confirmed authors
 
 User instruction on December6 confirms **Yash Thakur** first, **Aayushya Patel** second, **Tanish Savla** third. This supersedes earlier pending-author notes. The PDF and candidate metadata use this exact order. No affiliations were supplied, so none are invented. The manuscript body and abstract are unchanged. The prepared file is now `submission_bundle/light_touch/candidate.pdf`. No OpenReview author-record changes or submission were performed; venue permission for those changes and a late revision remains unverified.
+
+Yash now carries **‡**, explicitly defined as **Lead author** in the first-page footer. The mark is not used to assert corresponding authorship or equal contribution. Aayushya Patel and Tanish Savla remain unmarked coauthors.

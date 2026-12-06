@@ -31,7 +31,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     metadata = dict(title=title, abstract=abstract,
         track='Short paper (4 main-content pages; references and appendices excluded)',
-        authors=authors, lead_author=authors[0], affiliations=[],
+        authors=authors, lead_author=authors[0], lead_author_marker="‡",
+        lead_author_definition="Lead author", affiliations=[],
         author_confirmation='CONFIRMED by user December6: Yash Thakur first, Aayushya Patel second, Tanish Savla third. No affiliations supplied in this instruction; none added.',
         keywords=['agent safety','fabricated authority','prompt injection','tool-use evaluation'],
         submission_status='NOT SUBMITTED; late camera-ready revision permission and submission approval required',

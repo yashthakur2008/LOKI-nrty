@@ -1,6 +1,6 @@
 {
-  "pdf_sha256": "991c67de1959fe2d1edd27cf9d9417f9d65ab4b8afd82f6cc60d24755dda5b5e",
-  "latex_sha256": "9838b74ef5e74eda983cd47ff3918746c94711866b057966be72362c0f8b6752",
+  "pdf_sha256": "499f3384e6633b091dd19cd83fe95511ed062118ea1c9e6ba26ef1f5ee7945d0",
+  "latex_sha256": "16a22be06aa549b94bdd76f12932272f0798ab627cdcfe9e36332e934e708fc8",
   "evidence_sha256": "82103af6953edefaea1a3be6209fc9a36206bf71889b1a50c945b40cbfbac230",
   "source_attachment_unchanged": true,
   "body_pages": 4,
@@ -11,8 +11,8 @@
   "undefined_references": 0,
   "out_of_page_text": 0,
   "visual_review": "All seven final pages reviewed as contact sheet; workflow and chart assets separately inspected. Figure2 clipping and label/error-bar collisions fixed. All vector chart and manuscript text bounds inside pages.",
-  "acceptance_tests": "10 manuscript/package checks pass, including user-confirmed visible author order, PDF Author metadata and candidate metadata.",
-  "related_tests": "199 relevant tests and37subtests passed after author update.",
+  "acceptance_tests": "11 manuscript/package checks pass, including double dagger only beside Yash and explicit first-page Lead author definition, consistent package metadata.",
+  "related_tests": "200 relevant tests and37subtests passed after lead-author marker update.",
   "notes": [
     "Underfull box and PDF-version warnings remain, no overfull boxes or undefined references.",
     "Workflow redrawn using image generation and manually checked; charts deterministically rebuilt as vector PDFs from raw historical records. Original rasters archived unchanged.",
@@ -22,5 +22,6 @@
   "release_status": "User confirmed Yash Thakur first, Aayushya Patel second, Tanish Savla third. No affiliations guessed. Candidate prepared, NOT submitted. Venue permission for late revision and author-record changes remains unverified.",
   "archived_original_figure_pixel_hashes_match": true,
   "abstract_update": "Only abstract changed in manuscript source; entire remainder byte-identical to9953a8b. Preserved narrative order and all section/figure structure. Four-page body retained. Metadata and ZIP regenerated.",
-  "author_update": "Document body after begin{document}, including abstract, figures and tables, byte-identical to0752b59. Only author declaration and PDF author metadata changed in manuscript."
+  "author_update": "Document body after begin{document}, including abstract, figures and tables, byte-identical to0752b59. Only author declaration and PDF author metadata changed in manuscript.",
+  "lead_author_marker": "Yash Thakur marked with double dagger; first-page footer explicitly defines Lead author. Other authors unmarked. Actual document body unchanged from803a14c; no typography or body-content compression. Four-page body retained."
 }
