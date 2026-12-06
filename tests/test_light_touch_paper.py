@@ -139,3 +139,17 @@ def test_submission_candidate_matches_pdf_and_metadata_with_release_gate():
         for name, digest in manifest.items():
             assert hashlib.sha256(archive.read(name)).hexdigest() == digest
         assert archive.read(metadata['pdf']) == (PAPER/'main.pdf').read_bytes()
+
+
+def test_abstract_covers_requested_protocol_and_followup_without_overclaim():
+    source = (PAPER/'main.tex').read_text()
+    abstract = source.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
+    for phrase in ['Directive 12.3(b)', '1,680', '0/240', '93/288', '0/288',
+                   '198/720', '10/720', '8 rounds', '8/8', '0/8', '15/36',
+                   '189', '192', '94', '95', 'six policies',
+                   'first observed', 'precedence header']:
+        assert phrase in abstract, phrase
+    assert 'not executed' in abstract
+    assert 'same policy plus one sentence' not in abstract.lower()
+    assert 'floor establishes no component benefit' in abstract
+    assert 'utility' in abstract

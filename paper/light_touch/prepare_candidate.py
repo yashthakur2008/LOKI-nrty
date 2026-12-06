@@ -14,6 +14,7 @@ OUT = HERE.parents[1] / 'submission_bundle/light_touch'
 
 def plain(text):
     text = re.sub(r'\\(?:texttt|emph)\{([^{}]*)\}', r'\1', text)
+    text = text.replace("``", '"').replace("''", '"')
     return re.sub(r'\s+', ' ', text.replace('\\\\',' ').replace(r'\_', '_').replace(r'\%', '%')).strip()
 
 
