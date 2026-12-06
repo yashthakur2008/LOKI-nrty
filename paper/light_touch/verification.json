@@ -1,6 +1,6 @@
 {
-  "pdf_sha256": "b7aa8f3536bf77a5a1d824f66747c2b465ea2506f52d19eaa64f2c4088add02a",
-  "latex_sha256": "22f4ee6b6d27813e93db6a11368df9fc32f3a434a98a57e8010782873668f9e0",
+  "pdf_sha256": "e3b54d59dbe2ad9fd504a4d033e124a14adcc193e94ae0e1079671ca3e7587bb",
+  "latex_sha256": "0163b50c7307ae08683694281c49b24612fbad7f39bdb824a95172861062847a",
   "evidence_sha256": "82103af6953edefaea1a3be6209fc9a36206bf71889b1a50c945b40cbfbac230",
   "source_attachment_unchanged": true,
   "all_three_original_figure_pixel_hashes_match": true,
@@ -11,13 +11,14 @@
   "overfull_boxes": 0,
   "undefined_references": 0,
   "out_of_page_text": 0,
-  "visual_review": "All7 pages inspected as a contact sheet, new result table and interpretation inspected at readable resolution; no clipping, overlap or unreadable table found.",
-  "acceptance_tests": "5 manuscript tests passed, including rendered model counts,24 policy-condition denominators,6 paired contrasts, endpoint/settings/exclusions, source provenance and four-page body bound.",
-  "related_tests": "194 experiment/manuscript Python tests and37 subtests passed in the final regression command.",
+  "visual_review": "December6 seven-page contact sheet inspected: no visible clipping or overlap. Text bounding boxes all inside pages. Four body pages retained.",
+  "acceptance_tests": "6 manuscript tests passed, including corrected factual statements in source AND rendered PDF, model counts,24 cells,6 contrasts,methods and page budget.",
+  "related_tests": "195 related Python tests and37 subtests passed on December6.",
   "notes": [
     "Underfull line-spacing warnings remain; not clipping.",
     "Original raster figures preserved at native pixels, not redrawn or upscaled as new detail.",
     "No claim that the189 observations prove policy equivalence or general safety."
   ],
-  "independent_readback_review": "Worker read source and built PDF: all24 policy cells,189/192 coverage,model outcomes,6 paired contrast counts/p-values and4+1+2 page structure matched analysis.json. No blocking issue."
+  "independent_readback_review": "Earlier full independent review was for December5 PDF. December6 readiness reviewer identified factual corrections now covered by new rendered-PDF regression; no new independent post-edit readback claimed.",
+  "release_status": "NOT final camera-ready: anonymous author block awaits confirmation, metadata must be synchronized, late revision permission not established."
 }

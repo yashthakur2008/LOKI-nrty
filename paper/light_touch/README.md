@@ -21,3 +21,7 @@ python3 -m pytest tests/test_light_touch_paper.py -q
 Compilation uses Tectonic and the included official style file. Acceptance tests use Python, pytest and pypdf. Figures retain the original embedded pixels rather than presenting artificial upscaling as additional detail. The experimental data source is `experiments/jcode-subscription/analysis.json`; the earlier studies retain their original denominators.
 
 The deliverable is `main.pdf`. No submission, publication, author-list change or overwrite of the supplied attachment is performed.
+
+## Readiness follow-through
+
+December6 factual corrections and remaining camera-ready gates are documented in `READINESS_AUDIT.md`. `verification.json` applies to the current PDF. The December5 whole-result replay is historical. This is not evidence of OpenReview upload or late-revision permission.

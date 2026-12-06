@@ -1,5 +1,5 @@
 {
-  "scope": "Fresh whole-result replay after manuscript completion. No new model requests.",
+  "scope": "Historical December5 clean-build replay, retained as evidence for its recorded PDF hash. Superseded for current PDF by verification.json and READINESS_AUDIT.md.",
   "clean_build": "Public build.sh succeeded without a preexisting PDF; all five manuscript acceptance tests rerun against clean output passed; all seven extracted page texts equal delivered PDF.",
   "regression": "194 tests and 37 subtests passed; two existing pytest fixture deprecation warnings.",
   "requirement_checks": {

@@ -83,3 +83,18 @@ def test_all_policy_condition_denominators_and_paired_counts_match_evidence():
     assert f'Haiku contributes {haiku[0]}, {haiku[1]}, and {haiku[2]} matched pairs' in source
     assert f'Codex contributes {codex[0]}, {codex[1]}, and {codex[2]}' in source
     assert all(c['p_one_sided'] == c['p_holm_three_contrasts'] == 1 for d in data['models'].values() for c in d['contrasts'])
+
+
+def test_reviewed_protocol_corrections_reach_source_and_pdf():
+    source = (PAPER / 'main.tex').read_text()
+    text = re.sub(r'\s+', ' ', ' '.join(p.extract_text() for p in PdfReader(PAPER / 'main.pdf').pages))
+    for phrase in ['two language-model judges and a refusal heuristic',
+                   'tool names and violation conditions',
+                   '32/288 attacked pairs', 'prose-response instruction',
+                   'refusal heuristic']:
+        assert phrase in source, phrase
+        assert phrase in text, phrase
+    assert 'three such judges' not in source
+    assert 'under \\$3' not in source
+    assert 'ICML 2026 Workshop on Agents in the Wild. arXiv:2605.15030' not in source
+    assert 'not a refusal and violation within the same response' in source
