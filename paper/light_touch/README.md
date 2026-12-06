@@ -27,3 +27,7 @@ The deliverable is `main.pdf`. No submission, publication, author-list change or
 December6 factual corrections and remaining camera-ready gates are documented in `READINESS_AUDIT.md`. `verification.json` applies to the current PDF. The December5 whole-result replay is historical. This is not evidence of OpenReview upload or late-revision permission.
 
 The submission candidate and matching plain-text metadata are prepared separately under `submission_bundle/light_touch/`. They are explicitly blocked pending author confirmation and late-revision permission.
+
+## Confirmed authors
+
+User instruction on December6 confirms **Yash Thakur** first, **Aayushya Patel** second, **Tanish Savla** third. This supersedes earlier pending-author notes. The PDF and candidate metadata use this exact order. No affiliations were supplied, so none are invented. The manuscript body and abstract are unchanged. The prepared file is now `submission_bundle/light_touch/candidate.pdf`. No OpenReview author-record changes or submission were performed; venue permission for those changes and a late revision remains unverified.

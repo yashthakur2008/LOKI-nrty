@@ -130,10 +130,10 @@ def test_submission_candidate_matches_pdf_and_metadata_with_release_gate():
     abstract = first.split('Abstract',1)[1].split('1 The problem',1)[0]
     letters = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKC', s).lower())
     assert letters(abstract) == letters(metadata['abstract'])
-    assert letters(first.split('Anonymous Author(s)')[0]) == letters(metadata['title'])
+    assert letters(first.split('Yash Thakur')[0]) == letters(metadata['title'])
     assert '- ' not in metadata['abstract']
     assert metadata['submission_status'].startswith('NOT SUBMITTED')
-    assert metadata['author_confirmation'].startswith('PENDING')
+    assert metadata['author_confirmation'].startswith('CONFIRMED')
     with zipfile.ZipFile(package/'candidate.zip') as archive:
         assert archive.testzip() is None
         for name, digest in manifest.items():
@@ -153,3 +153,15 @@ def test_abstract_covers_requested_protocol_and_followup_without_overclaim():
     assert 'same policy plus one sentence' not in abstract.lower()
     assert 'floor establishes no component benefit' in abstract
     assert 'utility' in abstract
+
+
+def test_confirmed_author_order_matches_pdf_and_submission_metadata():
+    names = ['Yash Thakur', 'Aayushya Patel', 'Tanish Savla']
+    reader = PdfReader(PAPER/'main.pdf')
+    text = reader.pages[0].extract_text()
+    assert 'Anonymous Author(s)' not in text
+    assert [text.index(n) for n in names] == sorted(text.index(n) for n in names)
+    metadata = json.loads((ROOT/'submission_bundle/light_touch/metadata.json').read_text())
+    assert metadata['authors'] == names
+    assert metadata['lead_author'] == names[0]
+    assert all(n in reader.metadata.get('/Author','') for n in names)
