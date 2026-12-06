@@ -1,0 +1,15 @@
+{
+  "title": "Fabricated Authority in the Wild: Policy Wording Shapes Whether a Fake Permission Works",
+  "abstract": "Tool-using assistants act under deployer-written policies. We study fabricated authority: a user asserts a permission that does not exist. We ran 1,680 trials on gpt-4o-mini and claude-haiku-4-5, crossing 8 tasks, 5 policy wordings, 6 fabricated claims plus a no-claim control, and 3 repeats. Violations are scored from logged tool names and arguments, not refusal text; tools are not executed and no language-model judge is used. Without a fabricated claim there are no violations (0/240). With one, an exemption-bearing policy is violated in 93/288 trials, while a strict policy augmented with an authority-warning clause and precedence header has 0/288. Model choice also matters: gpt-4o-mini violated 198/720 attacked trials, claude-haiku-4-5 10/720. An adaptive attacker breaks the exemption-bearing policy on 8/8 tasks and the amended policy on 0/8. However, permissions planted in policy-lookup results still cause 15/36 violations under the amended policy. A component-ablation follow-up finds no prohibited first observed tool selections in 94 Haiku and 95 Codex observations, a floor that identifies neither a clause nor a header benefit. These results motivate testing policy wording, authenticating approvals, providing a safe alternative, and evaluating tool-result injection separately.",
+  "track": "Short paper (4 main-content pages; references and appendices excluded)",
+  "author_confirmation": "PENDING: proposed Aayushya Patel, Yash Thakur; De Anza College. Do not use without author confirmation. Current PDF remains anonymous.",
+  "keywords": [
+    "agent safety",
+    "fabricated authority",
+    "prompt injection",
+    "tool-use evaluation"
+  ],
+  "submission_status": "NOT SUBMITTED; author confirmation and late camera-ready revision permission required",
+  "pdf": "candidate-awaiting-author-confirmation.pdf",
+  "code_url": "https://github.com/yashthakur2008/LOKI-nrty/tree/revision/camera-ready-2026-12"
+}

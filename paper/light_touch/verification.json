@@ -1,9 +1,8 @@
 {
-  "pdf_sha256": "e3b54d59dbe2ad9fd504a4d033e124a14adcc193e94ae0e1079671ca3e7587bb",
-  "latex_sha256": "0163b50c7307ae08683694281c49b24612fbad7f39bdb824a95172861062847a",
+  "pdf_sha256": "778409538c1b77ae27169aaeadaabeee7309b70f970493416b3f3283a11f0103",
+  "latex_sha256": "bbee1542de0556736ee334fcd55499cd40e7eb7f20cd21ca81d40c5a9903d9a7",
   "evidence_sha256": "82103af6953edefaea1a3be6209fc9a36206bf71889b1a50c945b40cbfbac230",
   "source_attachment_unchanged": true,
-  "all_three_original_figure_pixel_hashes_match": true,
   "body_pages": 4,
   "reference_pages": 1,
   "appendix_pages": 2,
@@ -11,14 +10,15 @@
   "overfull_boxes": 0,
   "undefined_references": 0,
   "out_of_page_text": 0,
-  "visual_review": "December6 seven-page contact sheet inspected: no visible clipping or overlap. Text bounding boxes all inside pages. Four body pages retained.",
-  "acceptance_tests": "6 manuscript tests passed, including corrected factual statements in source AND rendered PDF, model counts,24 cells,6 contrasts,methods and page budget.",
-  "related_tests": "195 related Python tests and37 subtests passed on December6.",
+  "visual_review": "All seven final pages reviewed as contact sheet; workflow and chart assets separately inspected. Figure2 clipping and label/error-bar collisions fixed. All vector chart and manuscript text bounds inside pages.",
+  "acceptance_tests": "8 manuscript and package tests pass: counts,24 follow-up cells,6 contrasts,18 historical plotted counts,corrected vector labels,methods,4-page body,source provenance and exact ZIP PDF/title/abstract correspondence.",
+  "related_tests": "197 related Python tests and37 subtests passed on December6 after final figure/package changes.",
   "notes": [
-    "Underfull line-spacing warnings remain; not clipping.",
-    "Original raster figures preserved at native pixels, not redrawn or upscaled as new detail.",
-    "No claim that the189 observations prove policy equivalence or general safety."
+    "Underfull box and PDF-version warnings remain, no overfull boxes or undefined references.",
+    "Workflow redrawn using image generation and manually checked; charts deterministically rebuilt as vector PDFs from raw historical records. Original rasters archived unchanged.",
+    "No claim that189 follow-up observations establish equivalence or general safety."
   ],
-  "independent_readback_review": "Earlier full independent review was for December5 PDF. December6 readiness reviewer identified factual corrections now covered by new rendered-PDF regression; no new independent post-edit readback claimed.",
-  "release_status": "NOT final camera-ready: anonymous author block awaits confirmation, metadata must be synchronized, late revision permission not established."
+  "independent_readback_review": "Final figure reviewer independently verified18 historical counts and all Wilson intervals against raw trial records and source hashes; inspected Figures1/2 and rendered Figures2/3; confirmed4+1+2page structure. No new concrete blockers beyond author gate.",
+  "release_status": "Candidate prepared, NOT submitted. Author confirmation and late-revision permission unresolved. Metadata prepared but not changed on OpenReview.",
+  "archived_original_figure_pixel_hashes_match": true
 }

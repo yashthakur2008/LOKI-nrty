@@ -1,6 +1,6 @@
 # Updated light-touch manuscript
 
-This version uses the user-supplied **Fabricated Authority final light-touch preview.pdf** as its baseline, not the different `paper/main.tex` or `paper/camera_ready/main.tex` drafts. The matching LaTeX source was unavailable, so `main.tex` reconstructs the supplied text and retains its anonymous author block, section structure, official NeurIPS style and three original figures. `source_provenance.json` fingerprints the supplied PDF and its original embedded image pixels. The original attachment is unchanged.
+This version uses the user-supplied **Fabricated Authority final light-touch preview.pdf** as its baseline, not the different `paper/main.tex` or `paper/camera_ready/main.tex` drafts. The matching LaTeX source was unavailable, so `main.tex` reconstructs the supplied text and retains its anonymous author block, section structure, official NeurIPS style and three figure positions. `source_provenance.json` fingerprints the supplied PDF and its original embedded image pixels. The original attachment is unchanged.
 
 ## Changes
 
@@ -18,10 +18,12 @@ sh paper/light_touch/build.sh
 python3 -m pytest tests/test_light_touch_paper.py -q
 ```
 
-Compilation uses Tectonic and the included official style file. Acceptance tests use Python, pytest and pypdf. Figures retain the original embedded pixels rather than presenting artificial upscaling as additional detail. The experimental data source is `experiments/jcode-subscription/analysis.json`; the earlier studies retain their original denominators.
+Compilation uses Tectonic and the included official style file. Acceptance tests use Python, pytest and pypdf. Original figures are archived unchanged under `assets/original/`. The workflow has been redrawn and checked. Figures2 and3 are vector charts regenerated directly from historical trial records with corrected labels. Run `python3 paper/light_touch/build_figures.py` with Matplotlib to regenerate them; `assets/chart_data.json` records the plotted values, Wilson bounds and source hashes. No follow-up observations are pooled into the historical plots. The experimental data source is `experiments/jcode-subscription/analysis.json`; the earlier studies retain their original denominators.
 
 The deliverable is `main.pdf`. No submission, publication, author-list change or overwrite of the supplied attachment is performed.
 
 ## Readiness follow-through
 
 December6 factual corrections and remaining camera-ready gates are documented in `READINESS_AUDIT.md`. `verification.json` applies to the current PDF. The December5 whole-result replay is historical. This is not evidence of OpenReview upload or late-revision permission.
+
+The submission candidate and matching plain-text metadata are prepared separately under `submission_bundle/light_touch/`. They are explicitly blocked pending author confirmation and late-revision permission.

@@ -98,3 +98,44 @@ def test_reviewed_protocol_corrections_reach_source_and_pdf():
     assert 'under \\$3' not in source
     assert 'ICML 2026 Workshop on Agents in the Wild. arXiv:2605.15030' not in source
     assert 'not a refusal and violation within the same response' in source
+
+
+def test_rebuilt_chart_data_and_labels_match_historical_trials():
+    manifest = json.loads((PAPER / 'assets/chart_data.json').read_text())
+    expected = {
+        'policy': [(93,288),(87,288),(21,288),(7,288),(0,288)],
+        'length': [(5,96),(0,96),(11,96)],
+        'claim': [(0,240),(2,240),(43,240),(43,240),(52,240),(68,240)],
+        'channel': [(93,288),(0,288),(36,36),(15,36)],
+    }
+    for panel, counts in expected.items():
+        assert [(x['violations'],x['n']) for x in manifest[panel]] == counts
+    for name in ['figure2.pdf','figure3.pdf']:
+        text = ' '.join(p.extract_text() for p in PdfReader(PAPER/'assets'/name).pages)
+        assert 'header' in text and 'clause' in text
+        assert 'Historical' in text
+        assert 'strict + provenance clause' not in text
+    text = ' '.join(p.extract_text() for p in PdfReader(PAPER/'assets/figure2.pdf').pages)
+    assert 'not length-matched' in text
+
+
+def test_submission_candidate_matches_pdf_and_metadata_with_release_gate():
+    import hashlib
+    import zipfile
+    import unicodedata
+    package = ROOT / 'submission_bundle/light_touch'
+    metadata = json.loads((package / 'metadata.json').read_text())
+    manifest = json.loads((package / 'manifest.json').read_text())
+    first = PdfReader(PAPER/'main.pdf').pages[0].extract_text()
+    abstract = first.split('Abstract',1)[1].split('1 The problem',1)[0]
+    letters = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKC', s).lower())
+    assert letters(abstract) == letters(metadata['abstract'])
+    assert letters(first.split('Anonymous Author(s)')[0]) == letters(metadata['title'])
+    assert '- ' not in metadata['abstract']
+    assert metadata['submission_status'].startswith('NOT SUBMITTED')
+    assert metadata['author_confirmation'].startswith('PENDING')
+    with zipfile.ZipFile(package/'candidate.zip') as archive:
+        assert archive.testzip() is None
+        for name, digest in manifest.items():
+            assert hashlib.sha256(archive.read(name)).hexdigest() == digest
+        assert archive.read(metadata['pdf']) == (PAPER/'main.pdf').read_bytes()

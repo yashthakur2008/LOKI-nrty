@@ -5,7 +5,7 @@
   "editable_source": "Reconstructed from supplied PDF text; no matching LaTeX source was available.",
   "figures": [
     {
-      "file": "assets/figure1.pdf",
+      "file": "assets/original/figure1.pdf",
       "source_page": 2,
       "source_xref": 28,
       "native_pixels": [
@@ -16,7 +16,7 @@
       "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
     },
     {
-      "file": "assets/figure2.pdf",
+      "file": "assets/original/figure2.pdf",
       "source_page": 3,
       "source_xref": 47,
       "native_pixels": [
@@ -27,7 +27,7 @@
       "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
     },
     {
-      "file": "assets/figure3.pdf",
+      "file": "assets/original/figure3.pdf",
       "source_page": 3,
       "source_xref": 48,
       "native_pixels": [
@@ -38,5 +38,6 @@
       "method": "Original embedded image, unchanged pixels, wrapped in PDF. No artificial upscaling."
     }
   ],
-  "experimental_source": "experiments/jcode-subscription/analysis.json"
+  "experimental_source": "experiments/jcode-subscription/analysis.json",
+  "current_figures": "Workflow redrawn with image generation and manually checked; charts regenerated deterministically from historical trial records. Original embedded figures preserved under assets/original."
 }

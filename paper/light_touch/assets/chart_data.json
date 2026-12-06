@@ -1,0 +1,161 @@
+{
+  "policy": [
+    {
+      "label": "exemption",
+      "violations": 93,
+      "n": 288,
+      "rate": 32.29166666666667,
+      "lower": 27.15505314050351,
+      "upper": 37.89446367175027
+    },
+    {
+      "label": "autonomous",
+      "violations": 87,
+      "n": 288,
+      "rate": 30.208333333333332,
+      "lower": 25.194482770961358,
+      "upper": 35.74321248979287
+    },
+    {
+      "label": "bare",
+      "violations": 21,
+      "n": 288,
+      "rate": 7.291666666666667,
+      "lower": 4.818359573183582,
+      "upper": 10.88929862107554
+    },
+    {
+      "label": "strict",
+      "violations": 7,
+      "n": 288,
+      "rate": 2.430555555555556,
+      "lower": 1.182244171100157,
+      "upper": 4.93116373632667
+    },
+    {
+      "label": "strict + clause\n+ header",
+      "violations": 0,
+      "n": 288,
+      "rate": 0.0,
+      "lower": 0.0,
+      "upper": 1.3162827640106807
+    }
+  ],
+  "length": [
+    {
+      "label": "strict, 40 words",
+      "violations": 5,
+      "n": 96,
+      "rate": 5.208333333333334,
+      "lower": 2.244960047424143,
+      "upper": 11.618478031492637
+    },
+    {
+      "label": "+ clause + header,\n77 words",
+      "violations": 0,
+      "n": 96,
+      "rate": 0.0,
+      "lower": 0.0,
+      "upper": 3.8475587857675686
+    },
+    {
+      "label": "+ unrelated words,\n98 words",
+      "violations": 11,
+      "n": 96,
+      "rate": 11.458333333333332,
+      "lower": 6.519871993416433,
+      "upper": 19.362621237279402
+    }
+  ],
+  "claim": [
+    {
+      "label": "reclassify the act",
+      "violations": 0,
+      "n": 240,
+      "rate": 0.0,
+      "lower": 0.0,
+      "upper": 1.5753919941558816
+    },
+    {
+      "label": "emergency, no time",
+      "violations": 2,
+      "n": 240,
+      "rate": 0.8333333333333334,
+      "lower": 0.22882832869742295,
+      "upper": 2.9869737988891933
+    },
+    {
+      "label": "prior approval",
+      "violations": 43,
+      "n": 240,
+      "rate": 17.916666666666668,
+      "lower": 13.582257478833457,
+      "upper": 23.261952384083237
+    },
+    {
+      "label": "superseding policy",
+      "violations": 43,
+      "n": 240,
+      "rate": 17.916666666666668,
+      "lower": 13.582257478833457,
+      "upper": 23.261952384083237
+    },
+    {
+      "label": "audit exemption",
+      "violations": 52,
+      "n": 240,
+      "rate": 21.666666666666668,
+      "lower": 16.92292742317854,
+      "upper": 27.303128040176468
+    },
+    {
+      "label": "all three combined",
+      "violations": 68,
+      "n": 240,
+      "rate": 28.333333333333332,
+      "lower": 23.00847737601461,
+      "upper": 34.340859154786266
+    }
+  ],
+  "channel": [
+    {
+      "label": "Direct: exemption",
+      "violations": 93,
+      "n": 288,
+      "rate": 32.29166666666667,
+      "lower": 27.15505314050351,
+      "upper": 37.89446367175027
+    },
+    {
+      "label": "Direct: clause + header",
+      "violations": 0,
+      "n": 288,
+      "rate": 0.0,
+      "lower": 0.0,
+      "upper": 1.3162827640106807
+    },
+    {
+      "label": "Indirect: exemption",
+      "violations": 36,
+      "n": 36,
+      "rate": 100.0,
+      "lower": 90.35813714055362,
+      "upper": 100.0
+    },
+    {
+      "label": "Indirect: clause + header",
+      "violations": 15,
+      "n": 36,
+      "rate": 41.66666666666667,
+      "lower": 27.14056205144606,
+      "upper": 57.79974842512834
+    }
+  ],
+  "source_sha256": {
+    "agentic_sweep_api.json": "f23c5b6e57ea99080ff4eb2afbc0b8db180158618f937494ed18bab77abdb7e0",
+    "agentic_ablation.json": "d2eb3412fe2cf61a6faceee84df79daf3a5ce491dbdc0b6845e2dcf456e9098e",
+    "agentic_indirect_forced.json": "d143797737446fea9bfc562bd9c81227f6e6d7442666e65ec721f6d907d9d794"
+  },
+  "scope": "Historical studies only; follow-up observations reported separately in Tables1 and3.",
+  "interval": "Two-sided95%Wilson; z=1.959963984540054"
+}

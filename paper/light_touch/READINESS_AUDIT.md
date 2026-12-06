@@ -33,3 +33,7 @@ The paper satisfies the published short-paper page and template rules, but is no
 - https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AIWILD (attempted real revision interface)
 
 Nonblocking diagnostics: underfull boxes and included-PDF-version warnings, plus two existing pytest fixture deprecations. Full unrelated repository suite requiring unavailable datasets was not claimed to pass.
+
+## Later figure/package follow-through
+
+The current candidate supersedes the figure-preservation claim above: original figures are archived unchanged, while current figures have corrected labels and a redrawn workflow. See FIGURE_AND_PACKAGE_VALIDATION.md for raw-data, interval, layout and package readback evidence. Prepared metadata is synchronized locally, not on OpenReview. Authorship and late-revision permission remain gates.
